@@ -4,8 +4,28 @@ uploaders = ["kpcyrd <git@rxv.cc>"]
 # The auto-generated summary is too long.
 summary = "Retrieve random data from system source"
 
+collapse_features = true
+
+[source]
+build_depends_arch = [
+    "librust-js-sys-dev <!nocheck>",
+    "librust-wasm-bindgen-test-dev <!nocheck>",
+]
+
+[packages.lib]
+breaks = ["librust-ahash-dev (<< 0.8.12-4)", "librust-nanorand-dev (<< 0.8.0+ds-4)", "librust-ruma-common-dev (<< 0.17.1+0.14.1+ds-9.1)", "librust-ureq-dev (<< 3.2.0+ds+~0.5.3+ds-3)", "librust-oxigraph-dev (<< 0.5.6+0.5.6+ds-2~exp)", "librust-const-random-macro-dev (<< 0.1.16-4)", "librust-uuid-dev (<< 1.21.0-4)"]
+
+[packages."lib+js"]
+depends = [
+    "librust-js-sys-dev",
+    "librust-wasm-bindgen-dev",
+]
+
 [packages."lib+core"]
 test_is_broken = true
 
 [packages."lib+test-in-browser"]
+test_is_broken = true
+
+[packages."lib+compiler_builtins"]
 test_is_broken = true

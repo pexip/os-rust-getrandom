@@ -1,20 +1,23 @@
 Source: rust-getrandom
 Section: rust
-Priority: optional
-Build-Depends: debhelper (>= 12),
- dh-cargo (>= 25),
- cargo:native <!nocheck>,
- rustc:native <!nocheck>,
+Build-Depends: debhelper-compat (= 13),
+ dh-sequence-cargo
+Build-Depends-Arch: cargo:native <!nocheck>,
+ rustc:native (>= 1.85) <!nocheck>,
  libstd-rust-dev <!nocheck>,
  librust-cfg-if-1+default-dev <!nocheck>,
- librust-libc-0.2-dev (>= 0.2.120-~~) <!nocheck>
+ librust-libc-0.2-dev (>= 0.2.154) <!nocheck>,
+ librust-js-sys-dev <!nocheck>,
+ librust-wasm-bindgen-test-dev <!nocheck>
 Maintainer: Debian Rust Maintainers <pkg-rust-maintainers@alioth-lists.debian.net>
 Uploaders:
  kpcyrd <git@rxv.cc>
-Standards-Version: 4.5.1
+Standards-Version: 4.7.3
 Vcs-Git: https://salsa.debian.org/rust-team/debcargo-conf.git [src/getrandom]
 Vcs-Browser: https://salsa.debian.org/rust-team/debcargo-conf/tree/master/src/getrandom
-Rules-Requires-Root: no
+Homepage: https://github.com/rust-random/getrandom
+X-Cargo-Crate: getrandom
+X-Cargo-Crate-Version: 0.4.2
 
 Package: librust-getrandom-dev
 Architecture: any
@@ -22,82 +25,37 @@ Multi-Arch: same
 Depends:
  ${misc:Depends},
  librust-cfg-if-1+default-dev,
- librust-libc-0.2-dev (>= 0.2.120-~~)
-Suggests:
- librust-getrandom+compiler-builtins-dev (= ${binary:Version}),
- librust-getrandom+core-dev (= ${binary:Version}),
- librust-getrandom+rustc-dep-of-std-dev (= ${binary:Version})
+ librust-js-sys-0.3-dev (>= 0.3.77),
+ librust-libc-0.2-dev (>= 0.2.154),
+ librust-rand-core-0.10+default-dev,
+ librust-wasm-bindgen-0.2-dev (>= 0.2.98)
 Provides:
- librust-getrandom+custom-dev (= ${binary:Version}),
  librust-getrandom+default-dev (= ${binary:Version}),
- librust-getrandom+rdrand-dev (= ${binary:Version}),
  librust-getrandom+std-dev (= ${binary:Version}),
- librust-getrandom+test-in-browser-dev (= ${binary:Version}),
+ librust-getrandom+sys-rng-dev (= ${binary:Version}),
+ librust-getrandom+wasm-js-dev (= ${binary:Version}),
  librust-getrandom-0-dev (= ${binary:Version}),
- librust-getrandom-0+custom-dev (= ${binary:Version}),
  librust-getrandom-0+default-dev (= ${binary:Version}),
- librust-getrandom-0+rdrand-dev (= ${binary:Version}),
  librust-getrandom-0+std-dev (= ${binary:Version}),
- librust-getrandom-0+test-in-browser-dev (= ${binary:Version}),
- librust-getrandom-0.2-dev (= ${binary:Version}),
- librust-getrandom-0.2+custom-dev (= ${binary:Version}),
- librust-getrandom-0.2+default-dev (= ${binary:Version}),
- librust-getrandom-0.2+rdrand-dev (= ${binary:Version}),
- librust-getrandom-0.2+std-dev (= ${binary:Version}),
- librust-getrandom-0.2+test-in-browser-dev (= ${binary:Version}),
- librust-getrandom-0.2.8-dev (= ${binary:Version}),
- librust-getrandom-0.2.8+custom-dev (= ${binary:Version}),
- librust-getrandom-0.2.8+default-dev (= ${binary:Version}),
- librust-getrandom-0.2.8+rdrand-dev (= ${binary:Version}),
- librust-getrandom-0.2.8+std-dev (= ${binary:Version}),
- librust-getrandom-0.2.8+test-in-browser-dev (= ${binary:Version})
+ librust-getrandom-0+sys-rng-dev (= ${binary:Version}),
+ librust-getrandom-0+wasm-js-dev (= ${binary:Version}),
+ librust-getrandom-0.4-dev (= ${binary:Version}),
+ librust-getrandom-0.4+default-dev (= ${binary:Version}),
+ librust-getrandom-0.4+std-dev (= ${binary:Version}),
+ librust-getrandom-0.4+sys-rng-dev (= ${binary:Version}),
+ librust-getrandom-0.4+wasm-js-dev (= ${binary:Version}),
+ librust-getrandom-0.4.2-dev (= ${binary:Version}),
+ librust-getrandom-0.4.2+default-dev (= ${binary:Version}),
+ librust-getrandom-0.4.2+std-dev (= ${binary:Version}),
+ librust-getrandom-0.4.2+sys-rng-dev (= ${binary:Version}),
+ librust-getrandom-0.4.2+wasm-js-dev (= ${binary:Version})
+Breaks:
+ librust-ahash-dev (<< 0.8.12-4),
+ librust-nanorand-dev (<< 0.8.0+ds-4),
+ librust-ruma-common-dev (<< 0.17.1+0.14.1+ds-9.1),
+ librust-ureq-dev (<< 3.2.0+ds+~0.5.3+ds-3),
+ librust-oxigraph-dev (<< 0.5.6+0.5.6+ds-2~exp),
+ librust-const-random-macro-dev (<< 0.1.16-4),
+ librust-uuid-dev (<< 1.21.0-4)
 Description: Retrieve random data from system source - Rust source code
- This package contains the source for the Rust getrandom crate, packaged by
- debcargo for use with cargo and dh-cargo.
-
-Package: librust-getrandom+compiler-builtins-dev
-Architecture: any
-Multi-Arch: same
-Depends:
- ${misc:Depends},
- librust-getrandom-dev (= ${binary:Version}),
- librust-compiler-builtins-0.1+default-dev
-Provides:
- librust-getrandom-0+compiler-builtins-dev (= ${binary:Version}),
- librust-getrandom-0.2+compiler-builtins-dev (= ${binary:Version}),
- librust-getrandom-0.2.8+compiler-builtins-dev (= ${binary:Version})
-Description: Retrieve random data from system source - feature "compiler_builtins"
- This metapackage enables feature "compiler_builtins" for the Rust getrandom
- crate, by pulling in any additional dependencies needed by that feature.
-
-Package: librust-getrandom+core-dev
-Architecture: any
-Multi-Arch: same
-Depends:
- ${misc:Depends},
- librust-getrandom-dev (= ${binary:Version}),
- librust-rustc-std-workspace-core-1+default-dev
-Provides:
- librust-getrandom-0+core-dev (= ${binary:Version}),
- librust-getrandom-0.2+core-dev (= ${binary:Version}),
- librust-getrandom-0.2.8+core-dev (= ${binary:Version})
-Description: Retrieve random data from system source - feature "core"
- This metapackage enables feature "core" for the Rust getrandom crate, by
- pulling in any additional dependencies needed by that feature.
-
-Package: librust-getrandom+rustc-dep-of-std-dev
-Architecture: any
-Multi-Arch: same
-Depends:
- ${misc:Depends},
- librust-getrandom-dev (= ${binary:Version}),
- librust-getrandom+compiler-builtins-dev (= ${binary:Version}),
- librust-getrandom+core-dev (= ${binary:Version}),
- librust-libc-0.2+rustc-dep-of-std-dev (>= 0.2.120-~~)
-Provides:
- librust-getrandom-0+rustc-dep-of-std-dev (= ${binary:Version}),
- librust-getrandom-0.2+rustc-dep-of-std-dev (= ${binary:Version}),
- librust-getrandom-0.2.8+rustc-dep-of-std-dev (= ${binary:Version})
-Description: Retrieve random data from system source - feature "rustc-dep-of-std"
- This metapackage enables feature "rustc-dep-of-std" for the Rust getrandom
- crate, by pulling in any additional dependencies needed by that feature.
+ Source code for Debianized Rust crate "getrandom"

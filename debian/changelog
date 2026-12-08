@@ -1,3 +1,9 @@
+rust-getrandom (0.4.2-3+deb14u0+pexip25u1) pexip-trixie; urgency=medium
+
+  * New upstream release
+
+ -- Huw Jones <huw@pexip.com>  Tue, 08 Dec 2026 21:59:30 +0000
+
 rust-getrandom (0.4.2-3) unstable; urgency=medium
 
   * Team upload.

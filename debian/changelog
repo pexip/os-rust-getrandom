@@ -1,3 +1,100 @@
+rust-getrandom (0.4.2-3) unstable; urgency=medium
+
+  * Team upload.
+  * Package getrandom 0.4.2 from crates.io using debcargo 2.8.2
+  * Fix ruma-common breaks.
+  * Add breaks for old const-random-macro and uuid to help britney's autopkgtest
+    scheduler.
+
+ -- Peter Michael Green <plugwash@debian.org>  Wed, 25 Mar 2026 13:57:18 +0000
+
+rust-getrandom (0.4.2-2) unstable; urgency=medium
+
+  * Team upload.
+  * Package getrandom 0.4.2 from crates.io using debcargo 2.8.2
+  * Fix oxigraph breaks.
+
+ -- Peter Michael Green <plugwash@debian.org>  Tue, 24 Mar 2026 21:40:04 +0000
+
+rust-getrandom (0.4.2-1) unstable; urgency=medium
+
+  * Team upload.
+  * Package getrandom 0.4.2 from crates.io using debcargo 2.8.2
+  * Update remove-efi.diff for new upstream.
+  * Add breaks on packages with overly loose getrandom dependencies.
+
+ -- Peter Michael Green <plugwash@debian.org>  Sat, 21 Mar 2026 16:37:21 +0000
+
+rust-getrandom (0.4.1-1) experimental; urgency=medium
+
+  * Team upload.
+  * Package getrandom 0.4.1 from crates.io using debcargo 2.8.1
+  * Refresh patches
+  * New upstream release (Closes: #1095488)
+
+ -- Matthias Geiger <werdahias@debian.org>  Sat, 28 Feb 2026 23:55:25 +0100
+
+rust-getrandom (0.3.4-1) experimental; urgency=medium
+
+  * Team upload.
+  * Package getrandom 0.3.4 from crates.io using debcargo 2.7.11
+  * Rebase patches for new upstream release
+  * Drop rdrand-test patch
+
+ -- Matthias Geiger <werdahias@debian.org>  Mon, 12 Jan 2026 19:32:13 +0100
+
+rust-getrandom (0.2.15-4) unstable; urgency=medium
+
+  * Team upload.
+  * Package getrandom 0.2.15 from crates.io using debcargo 2.7.10
+  * drop compiler_builtins/core/rustc-dep-of-std features/dependencies
+
+ -- Fabian Grünbichler <debian@fabian.gruenbichler.email>  Tue, 30 Sep 2025 10:53:06 +0200
+
+rust-getrandom (0.2.15-3) unstable; urgency=medium
+
+  * Team upload.
+  * Package getrandom 0.2.15 from crates.io using debcargo 2.7.10
+
+ -- Alexander Kjäll <alexander.kjall@gmail.com>  Sun, 17 Aug 2025 16:50:37 +0200
+
+rust-getrandom (0.2.15-2) experimental; urgency=medium
+
+  * Team upload.
+  * Disable drop-js-wasm.patch to get +js feature (Closes: #1108396).
+  * Add librust-wasm-bindgen-test-dev <!nocheck> and
+    librust-js-sys-dev <!nocheck> to B-D.
+  * Add librust-wasm-bindgen-dev and librust-js-sys-dev to Depends of
+    librust-getrandom-dev.
+
+ -- Rene Engelhard <rene@debian.org>  Thu, 26 Jun 2025 21:41:13 +0200
+
+rust-getrandom (0.2.15-1) unstable; urgency=medium
+
+  * Package getrandom 0.2.15 from crates.io using debcargo 2.7.5
+
+ -- kpcyrd <git@rxv.cc>  Sun, 08 Dec 2024 17:48:09 +0100
+
+rust-getrandom (0.2.12-1) unstable; urgency=medium
+
+  * Team upload.
+  * Package getrandom 0.2.12 from crates.io using debcargo 2.6.1 (Closes: #1061675)
+  * Reduce context in drop-js-wasm.patch to avoid fuzz.
+
+ -- Peter Michael Green <plugwash@debian.org>  Sun, 24 Mar 2024 08:51:59 +0000
+
+rust-getrandom (0.2.10-1) unstable; urgency=medium
+
+  * Team upload.
+  * Package getrandom 0.2.10 from crates.io using debcargo 2.6.0
+  * Set test_is_broken for the compiler_builtins feature, nothing seems to
+    depend on it, so I don't think it's failure should be a blocker.
+
+  [ kpcyrd ]
+  * Package getrandom 0.2.10 from crates.io using debcargo 2.6.0
+
+ -- Peter Michael Green <plugwash@debian.org>  Tue, 17 Oct 2023 10:24:05 +0000
+
 rust-getrandom (0.2.8-1+pexip24u4) pexip-bookworm; urgency=medium
 
   * New versioning scheme
